@@ -36,6 +36,19 @@
     if (q) {
       // A click already happened to reach this page, so the launch is a user gesture.
       location.href = target;
+      // The link opens this page in a new tab. Close it once the launch is through:
+      // the tab loses focus (the browser's "open?" dialog or the handler's window)
+      // and gets it back. Closing on the first blur would cancel an open dialog.
+      var blurred = false;
+      window.addEventListener("blur", function () { blurred = true; });
+      window.addEventListener("focus", function () {
+        if (blurred) setTimeout(function () { window.close(); }, 400);
+      });
+      setTimeout(function () {
+        document.getElementById("h").textContent = "Antwort übergeben";
+        document.getElementById("sub").textContent =
+          "Hat der Handler gepostet, kannst du diesen Tab schließen. Sonst: Knopf drücken.";
+      }, 4000);
     } else {
       document.getElementById("h").textContent = "Kein Ziel im Link";
       document.getElementById("sub").textContent = "Dem Link fehlt der Teil nach dem #.";
